@@ -2,8 +2,8 @@ const $ = id => document.getElementById(id);
 let data, sha;
 const say = text => $("status").textContent = text;
 
-async function github(options = {}) {
-  const url = `https://api.github.com/repos/${$("owner").value.trim()}/${$("repo").value.trim()}/contents/posts.json`;
+async function github(options = {}, path = "posts.json") {
+  const url = `https://api.github.com/repos/${$("owner").value.trim()}/${$("repo").value.trim()}/contents/${path}`;
   const res = await fetch(url, { ...options, cache: "no-store",
     headers: { Authorization: `Bearer ${$("token").value.trim()}`, Accept: "application/vnd.github+json" } });
   if (!res.ok) throw new Error(`GitHub returned ${res.status}. Check your details and token, or reload if the file changed elsewhere.`);
@@ -45,6 +45,34 @@ $("connect").onclick = async () => {
     $("login").hidden = true; $("editor").hidden = false;
     list("new"); say("Connected.");
   } catch (e) { say(e.message); }
+};
+// Redrawing JPEG and PNG files shrinks them and drops metadata such as location.
+async function prepare(file) {
+  if (!["image/jpeg", "image/png"].includes(file.type)) return file;
+  const img = await createImageBitmap(file);
+  const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(img.width * scale);
+  canvas.height = Math.round(img.height * scale);
+  canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+  return new Promise(done => canvas.toBlob(done, file.type, 0.85));
+}
+$("image").onchange = async () => {
+  const file = $("image").files[0];
+  if (!file) return;
+  say("Uploading image…");
+  $("image").disabled = $("save").disabled = $("del").disabled = $("pick").disabled = true;
+  try {
+    const blob = await prepare(file);
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    const content = btoa(Array.from(bytes, b => String.fromCharCode(b)).join(""));
+    const path = `images/${Date.now()}-${file.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-")}`;
+    await github({ method: "PUT", body: JSON.stringify({ message: "Upload image", content }) }, path);
+    $("body").setRangeText(`\n![Describe this image](${path})\n`, $("body").selectionStart, $("body").selectionEnd, "end");
+    say("Image added to the text. Edit its description, then press Save.");
+  } catch (e) { say(e.message); }
+  $("image").disabled = $("save").disabled = $("del").disabled = $("pick").disabled = false;
+  $("image").value = "";
 };
 $("pick").onchange = show;
 $("save").onclick = () => {

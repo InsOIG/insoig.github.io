@@ -1,11 +1,4 @@
 {
   "about": "\n# About me\n\nHi, I’m **Your Name**, a developer who likes building small, useful things.\n\n## What I work with\n- Languages: JavaScript, Python\n- Tools: Git, Linux, Docker\n\n## Find me\n[GitHub](https://github.com/yourname) and [email](mailto:you@example.com)\n",
-  "posts": [
-    {
-      "slug": "how-to-post",
-      "title": "How to add a post",
-      "date": "2026-12-31",
-      "body": "\nOpen **admin.html**, connect with your GitHub token, write, and press Save.\n"
-    }
-  ]
+  "posts": []
 }

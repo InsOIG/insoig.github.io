@@ -1,4 +1,5 @@
 const app = document.getElementById("app");
+let ABOUT = "", POSTS = [];
 function render() {
   const id = location.hash.slice(1);
   const post = POSTS.find(p => p.slug === id);
@@ -10,4 +11,5 @@ function render() {
   scrollTo(0, 0);
 }
 addEventListener("hashchange", render);
-render();
+fetch("posts.json", { cache: "no-store" }).then(r => r.json()).then(d => { ABOUT = d.about; POSTS = d.posts; render(); })
+  .catch(() => { app.textContent = "Posts could not be loaded. Refresh to try again."; });

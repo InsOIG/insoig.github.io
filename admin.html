@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Blog admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Blog admin</h1>
+<section id="login">
+  <label>GitHub username <input id="owner"></label>
+  <label>Repository <input id="repo" placeholder="yourname.github.io"></label>
+  <label>Access token <input id="token" type="password"></label>
+  <button id="connect">Connect</button>
+</section>
+<section id="editor" hidden>
+  <label>Editing <select id="pick"></select></label>
+  <div id="fields">
+    <label>Title <input id="title"></label>
+    <label>Date <input id="date" type="date"></label>
+  </div>
+  <label>Content (Markdown) <textarea id="body"></textarea></label>
+  <button id="save">Save</button><button id="del">Delete post</button>
+</section>
+<p id="status" role="status"></p>
+<script src="admin.js"></script>
+</body>
+</html>

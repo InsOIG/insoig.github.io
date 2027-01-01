@@ -20,3 +20,7 @@ nav a{margin-left:1rem}
 pre{background:var(--code);padding:1rem;overflow-x:auto;border-radius:4px}
 img{max-width:100%}
 footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--dim);font-size:.85rem}
+label{display:block;margin-top:1rem}
+input,select,textarea,button{width:100%;padding:.5rem;font:inherit;color:var(--fg);background:var(--code);border:1px solid var(--line);border-radius:4px}
+textarea{min-height:18rem;font-family:"JetBrains Mono",monospace;font-size:.9rem}
+button{width:auto;margin:1rem .5rem 0 0;cursor:pointer}
